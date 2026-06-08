@@ -1,0 +1,73 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* --- Header & Navigation --- */
+  --color-header-bg: #131921;           
+  --color-header-text: #ffffff;         
+  --color-header-border-hover: #ffffff;
+
+  /* --- Search Bar --- */
+  --color-search-input-bg: #ffffff;
+  --color-search-btn-bg: #febd69;  
+  --color-search-btn-hover: #f3a847;
+  --color-focus-orange: #d35400;
+
+  /* --- Accent Colors --- */
+  --color-accent-orange: #F08804;       
+  --color-amazon-yellow: #FFD814;       
+  --color-amazon-yellow-dark: #F7CA00;  
+  --color-amazon-orange: #FCD200;       
+  --color-amazon-orange-dark: #F2C200; 
+  --color-link-hover: #c7511f;         
+  --color-price-red: #B12704;      
+  --color-link-primary: #017cb6;     
+
+  /* --- Background colors --- */
+  --color-bg-main: #eaeded;
+  --color-white: #ffffff;
+  --color-bg-select: #F0F0F0;
+  --color-bg-light-grey: #f0f2f2;       
+  --color-bg-button-hover: #f5f6fa;  
+  --color-bg-yellow-hover: #f1c40f;   
+
+  /* --- Text colors ---*/
+  --color-text-main: #212121;
+  --color-text-secondary: #333333;     
+  --color-text-muted: #565959;          
+  --color-text-link: #007185;
+  --color-text-success: #067d62;
+  --color-text-dark: #111111;           
+  --color-text-light-grey: #888888;    
+  --color-text-step-active: #067D5F;
+
+  /* --- Border colors --- */
+  --color-border-main: #d5d9d9;
+  --color-border-card-edge: #E7E7E7;
+  --color-border-light: #dddddd;        
+  --color-border-hr: #eeeeee;           
+  --color-border-progress: #b2bec3;     
+
+  /* --- UI Status Colors --- */
+  --color-delivery-green: #007600;      
+}
+
+html{
+  font-size: 62.5%;
+}
+
+html,body{
+  width: 100%;
+  height: 100%;
+}
+
+body{
+  font-family: Roboto, Arial, sans-serif;
+  padding-top: 60px;
+}
+input, button, textarea, select {
+  font-family:inherit;
+}

@@ -1,0 +1,95 @@
+import { initHeader } from "./header.js";
+import { getProducts } from "./api.js";
+
+async function renderProductsPage() {
+  const products = await getProducts();
+
+  if (!products) return;
+
+  let productsHTML = "";
+
+  products.forEach((product) => {
+    productsHTML += `
+      <article class="product-card">
+        <div class="product-card__image-container">
+          <img class="product-card__image" src="${product.thumbnail}" alt="${product.title}">
+        </div>
+
+        <div class="product-card__info">
+          <h2 class="product-card__name">
+            ${product.title}
+          </h2>
+        
+
+          <div class="product-card__rating">
+            <span class="product-card__stars">
+            ${getStarsHTML(product.rating)}
+            </span>
+
+            <span class="product-card__rating-count">
+              ${product.reviews.length}
+            </span>
+          </div>
+
+          <div class="product-card__price">
+            $${product.price}
+          </div>
+
+          <div class="product-card__quantity">
+            <select class="product-card__select">
+              <option selected value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-card__spacer"></div>
+
+        <div class="product-card__added-status">
+          <i class="fa-solid fa-check"></i>
+          <span class="product-card__added-text">Added</span>
+        </div>
+
+        <button class="product-card__add-button js-add-to-cart" data-product-id="${product.id}">
+          Add to Cart
+        </button>
+      </article>
+  `;
+    const productsGrid = document.querySelector(".js-products-grid");
+    if (productsGrid) productsGrid.innerHTML = productsHTML;
+  });
+}
+function initApp() {
+  initHeader();
+  renderProductsPage();
+}
+
+initApp();
+
+function getStarsHTML(rating) {
+  let starsHTML = "";
+  const floorRating = Math.floor(rating);
+
+  for (let i = 1; i <= floorRating; i++) {
+    starsHTML += '<i class="fa-solid fa-star"></i>';
+  }
+
+  if (rating - floorRating >= 0.5) {
+    starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
+  }
+
+  const totalStars = floorRating + (rating - floorRating >= 0.5 ? 1 : 0);
+  for (let i = totalStars; i < 5; i++) {
+    starsHTML += '<i class="fa-regular fa-star"></i>';
+  }
+
+  return starsHTML;
+}

@@ -1,0 +1,50 @@
+.header {
+  background-color: #fff;
+  padding: 0 20px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo__img{
+  height: 30px;
+}
+.logo__img--desktop{
+  display: block;
+}
+.logo__img--mobile{
+  display: none;
+}
+.checkout-title{
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+}
+.checkout-title__link{
+  color: var(--color-text-link);
+  font-size: 2.5rem;
+  text-decoration: none;
+}
+
+.lock-status__icon{
+  height: 20px;
+  color: var(--color-text-light-grey);
+}
+@media (max-width: 574px) {
+  .logo__img--desktop{
+    display: none;
+  }
+  .logo__img--mobile{
+    display: block;
+  }
+  .checkout-title,
+  .checkout-title__link {
+    font-size: 1.7rem;
+  }
+}

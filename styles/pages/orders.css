@@ -1,0 +1,227 @@
+.main-content{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+}
+.orders{
+  width: 100%;
+  max-width: 850px;
+  padding: 0 20px;
+}
+.orders__title{
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/*--- Header ---*/
+.order-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background-color: var(--color-bg-light-grey);
+  border: 1px solid var(--color-border-main);
+  border-radius: 8px 8px 0 0;
+  padding: 20px 25px;
+}
+.order-header__left{
+  display: flex;
+  flex-shrink: 0;
+  gap: 60px;
+}
+.order-header__right{
+  flex-shrink: 1;
+}
+.order-header__meta{
+  display: flex;
+  flex-direction: column;
+}
+.order-header__meta-label{
+  display: flex;
+  flex-direction: column;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.order-header__meta-value{
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+/*--- Body ---*/
+.order-card__container{
+  margin-bottom: 50px;
+}
+.order-card__body{
+  padding: 40px 25px;
+  border: 1px solid var(--color-border-main);
+  border-top:none;
+  border-radius: 0 0 8px 8px;
+}
+.order-item{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 45px;
+}
+.order-item__left{
+  display: flex;
+  gap: 60px;
+}
+
+
+.order-item__image-container{
+  width: 100px;
+  height: 100px;
+}
+.order-item__image{
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+  
+}
+
+.order-item__details{
+  display: flex;
+  flex-direction: column;
+  gap:5px;
+  flex:1;
+}
+.order-item__name{
+  flex:1;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.order-item__delivery,
+.order-item__delivery-date,
+.order-item__quantity,
+.order-item__quantity-number{
+  flex:1;
+  font-size: 1.4rem;
+  color: var(--color-text-secondary);
+}
+
+.order-item__buy-button{
+  flex-shrink: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 140px;
+  padding: 7px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--color-amazon-orange);
+  color: var(--color-text-main);
+  background-color: var(--color-amazon-yellow);
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+  border-radius: 8px;
+  font-size: 1.4rem;
+  transition: background-color 0.3s ease;
+}
+.order-item__buy-button:hover{
+  background-color: var(--color-bg-yellow-hover);
+}
+.order-item__buy-icon{
+  width: 20px;
+  height: 20px;
+}
+
+.order-item__track-link{
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-size: 1.5rem;
+}
+.order-item__track-button{
+  flex-shrink: 1;
+  border: 1px solid var(--color-border-main);
+  width: 200px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+  background-color: var(--color-white);
+  transition: background-color 0.3s ease;
+}
+.order-item__track-button:hover{
+  background-color: var(--color-bg-button-hover);
+}
+
+/* --- Responsive design --- */
+
+@media (max-width:800px){
+  .order-item{
+    flex-direction: column;
+    gap:20px;
+  }
+  .order-item__left{
+    gap:30px;
+  }
+  .order-item__right{
+    width: 100%;
+    padding-left: 130px;
+  }
+  .order-item__track-button{
+    width: 140px;
+    padding: 7px 12px;
+  }
+}
+
+@media (max-width: 575px){
+  .order-header{
+    flex-direction: column;
+    align-items: flex-start;
+    gap:0;
+  }
+  .order-header__left{
+    flex-direction: column;
+    gap:0;
+  }
+  .order-header__meta{
+    flex-direction: row;
+    align-items: center;
+    gap:5px;
+  }
+  
+}
+
+@media (max-width:450px){
+  .order-item{
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap:15px;
+    margin-bottom: 55px;
+  }
+  .order-item__left{
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap:35px;
+  }
+  .order-item__image-container{
+    width: 150px;
+    height: auto;
+  }
+  .order-item__details{
+    width: 100%;
+    text-align: start;
+    gap:5px;
+  }
+  .order-item__buy-button,
+  .order-item__track-button{
+    width: 100%;
+    max-width: 400px;
+    justify-content: center;
+  }
+  .order-item__right {
+    width: 100%;
+    padding-left: 0;
+    display: flex;
+    justify-content: center;
+  }
+}
+

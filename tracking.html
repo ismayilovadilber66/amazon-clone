@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking</title>
+  <!-- Load a font called Roboto from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Here are the CSS files for this page. -->
+  <link rel="stylesheet" href="styles/shared/general.css">
+  <link rel="stylesheet" href="styles/shared/header.css">
+  <link rel="stylesheet" href="styles/pages/tracking.css">
+</head>
+<body>
+  <header class="header js-header"></header>
+  
+  <main class="tracking">
+    <div class="tracking__header">
+      <a href="orders.html" class="tracking__back-link">
+        View all orders
+      </a>
+    </div>
+    
+    <div class="tracking__title">
+      <h1 class="tracking__title-text">
+        Arriving on Thursday, April 9
+      </h1>
+    </div>
+
+    <div class="tracking__info">
+      <p class="tracking__product-name">
+        Black and Gray Athletic Cotton Socks - 6 Pairs
+      </p>
+    
+      <p class="tracking__product-quantity">
+        Quantity: 2
+      </p>
+    </div>
+    <img
+      src="images/products/athletic-cotton-socks-6-pairs.jpg"
+      alt="Socks"
+      class="tracking__product-image"
+    />
+
+    <div class="tracking__steps">
+      <span class="tracking__step tracking__step-active">Preparing</span>
+      <span class="tracking__step">Shipped</span>
+      <span class="tracking__step">Delivered</span>
+    </div>
+
+    <div class="tracking__bar-bg">
+      <div class="tracking__bar-fill"></div>
+    </div>
+  </main>
+  <script type="module" src="scripts/amazon.js"></script>
+  <script type="module" src="scripts/tracking.js"></script>
+</body>
