@@ -83,24 +83,23 @@
 .product-card__select:focus{
   outline: 2px solid var(--color-focus-orange);
 }
-.product-card__spacer{
-  flex: 1;
-}
-.product-card__added-status{
-  margin-bottom: 8px;
+
+.added-message{
+  color:#007600;
+  font-size: 14px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 5px;
   opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
-.product-card__added-icon{
-  font-size: 2rem;
-}
-.product-card__added-text{
-  color: var(--color-text-success);
-  font-size: 1.6rem;
+.added-message--is-visible{
+  opacity: 1;
+  pointer-events: auto;
 }
 .product-card__add-button{
+  margin-top: auto;
   width: 100%;
   padding: 8px;
   border-radius: 50px;

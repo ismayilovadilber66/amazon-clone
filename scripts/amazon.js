@@ -1,5 +1,6 @@
 import { initHeader } from "./header.js";
 import { getProducts } from "./api.js";
+import { cart, updateCartQuantityDOM, addToCart } from "./cart.js";
 
 async function renderProductsPage() {
   const products = await getProducts();
@@ -10,7 +11,7 @@ async function renderProductsPage() {
 
   products.forEach((product) => {
     productsHTML += `
-      <article class="product-card">
+      <article class="product-card js-product-card">
         <div class="product-card__image-container">
           <img class="product-card__image" src="${product.thumbnail}" alt="${product.title}">
         </div>
@@ -36,7 +37,7 @@ async function renderProductsPage() {
           </div>
 
           <div class="product-card__quantity">
-            <select class="product-card__select">
+            <select class="product-card__select js-quantity-select">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -51,11 +52,9 @@ async function renderProductsPage() {
           </div>
         </div>
 
-        <div class="product-card__spacer"></div>
-
-        <div class="product-card__added-status">
+        <div class="added-message js-added-message">
           <i class="fa-solid fa-check"></i>
-          <span class="product-card__added-text">Added</span>
+          Added
         </div>
 
         <button class="product-card__add-button js-add-to-cart" data-product-id="${product.id}">
@@ -67,12 +66,6 @@ async function renderProductsPage() {
     if (productsGrid) productsGrid.innerHTML = productsHTML;
   });
 }
-function initApp() {
-  initHeader();
-  renderProductsPage();
-}
-
-initApp();
 
 function getStarsHTML(rating) {
   let starsHTML = "";
@@ -93,3 +86,40 @@ function getStarsHTML(rating) {
 
   return starsHTML;
 }
+function setupCartListeners() {
+  const productsGrid = document.querySelector(".js-products-grid");
+
+  if (productsGrid) {
+    productsGrid.addEventListener("click", (event) => {
+      const addToCartBtn = event.target.closest("js-add-to-cart");
+      if (!addToCartBtn) return;
+
+      const productCard = addToCartBtn.closest("js-product-card");
+      if (!productCard) return;
+
+      const productId = addToCartBtn.dataset.productId;
+      const quantitySelect = productCard.querySelector(".js-quantity-select");
+      const selectedQuantity = Number(quantitySelect.value);
+
+      addToCart(productId, selectedQuantity);
+
+      const addedMessage = productCard.querySelector(".js-added-message");
+      if (addToCartBtn.timeoutId) {
+        clearTimeout(addToCartBtn.timeoutId);
+      }
+
+      addedMessage.classList.add("added-message--is-visible");
+      addToCartBtn.timeoutId = setTimeout(() => {
+        addedMessage.classList.remove("added-message--is-visible");
+      }, 1000);
+    });
+  }
+}
+
+async function initApp() {
+  initHeader();
+  await renderProductsPage();
+  setupCartListeners();
+}
+
+initApp();
