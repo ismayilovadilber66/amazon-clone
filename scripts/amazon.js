@@ -28,7 +28,7 @@ async function renderProductsPage() {
             </span>
 
             <span class="product-card__rating-count">
-              ${product.reviews.length}
+              ${product.reviewCount}
             </span>
           </div>
 
@@ -62,39 +62,20 @@ async function renderProductsPage() {
         </button>
       </article>
   `;
-    const productsGrid = document.querySelector(".js-products-grid");
-    if (productsGrid) productsGrid.innerHTML = productsHTML;
   });
+  const productsGrid = document.querySelector(".js-products-grid");
+  if (productsGrid) productsGrid.innerHTML = productsHTML;
 }
 
-function getStarsHTML(rating) {
-  let starsHTML = "";
-  const floorRating = Math.floor(rating);
-
-  for (let i = 1; i <= floorRating; i++) {
-    starsHTML += '<i class="fa-solid fa-star"></i>';
-  }
-
-  if (rating - floorRating >= 0.5) {
-    starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
-  }
-
-  const totalStars = floorRating + (rating - floorRating >= 0.5 ? 1 : 0);
-  for (let i = totalStars; i < 5; i++) {
-    starsHTML += '<i class="fa-regular fa-star"></i>';
-  }
-
-  return starsHTML;
-}
 function setupCartListeners() {
   const productsGrid = document.querySelector(".js-products-grid");
 
   if (productsGrid) {
     productsGrid.addEventListener("click", (event) => {
-      const addToCartBtn = event.target.closest("js-add-to-cart");
+      const addToCartBtn = event.target.closest(".js-add-to-cart");
       if (!addToCartBtn) return;
 
-      const productCard = addToCartBtn.closest("js-product-card");
+      const productCard = addToCartBtn.closest(".js-product-card");
       if (!productCard) return;
 
       const productId = addToCartBtn.dataset.productId;
@@ -116,10 +97,33 @@ function setupCartListeners() {
   }
 }
 
+function getStarsHTML(rating) {
+  let starsHTML = "";
+  const floorRating = Math.floor(rating);
+  const hasHalfStar = rating - floorRating >= 0.5;
+
+  for (let i = 1; i <= floorRating; i++) {
+    starsHTML += '<i class="fa-solid fa-star"></i>';
+  }
+
+  if (hasHalfStar) {
+    starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
+  }
+
+  const totalStars = floorRating + (hasHalfStar ? 1 : 0);
+
+  for (let i = totalStars; i < 5; i++) {
+    starsHTML += '<i class="fa-regular fa-star"></i>';
+  }
+
+  return starsHTML;
+}
+
 async function initApp() {
   initHeader();
   await renderProductsPage();
   setupCartListeners();
+  updateCartQuantityDOM();
 }
 
 initApp();

@@ -57,6 +57,10 @@
 .product-card__stars{
   width: 100px;
 }
+.product-card__stars i{
+  font-size: 1.8rem;
+  color:var(--color-accent-orange);
+}
 .product-card__rating-count{
   color: var(--color-text-link);
   cursor: pointer;

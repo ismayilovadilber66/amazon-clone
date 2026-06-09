@@ -1,3 +1,4 @@
+import { cart } from "./cart.js";
 export function initHeader() {
   const headerContainer = document.querySelector(".js-header");
 
@@ -27,6 +28,10 @@ function handleMenu() {
 }
 
 function renderHeader() {
+  const totalQuantity = cart.reduce(
+    (acc, current) => acc + current.quantity,
+    0,
+  );
   const html = `
    <div class="logo header__logo">
 
@@ -67,7 +72,7 @@ function renderHeader() {
           <a href="checkout.html" class="nav__desktop__cart">
            <i class="fa-solid fa-cart-shopping"></i>
             <span class="nav__desktop__cart-count">
-              0
+              ${totalQuantity}
             </span>
             <span class="nav__desktop__cart-text">
               Cart
@@ -93,7 +98,7 @@ function renderHeader() {
 
           <li>
             <a href="checkout.html" class="mobile-menu__link">
-              Cart <span class="mobile-menu__count">(0)</span>
+              Cart <span class="mobile-menu__count">(${totalQuantity})</span>
             </a>
           </li>
         </ul>

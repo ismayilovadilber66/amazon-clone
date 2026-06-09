@@ -1,4 +1,4 @@
-export let cart = [];
+export let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 export function updateCartQuantityDOM() {
   let totalQuantity = 0;
@@ -20,16 +20,14 @@ export function updateCartQuantityDOM() {
   }
 }
 
-export function addToCart(productId) {
+export function addToCart(productId, quantity) {
   let matchingItem = cart.find((item) => item.productId === productId);
 
   if (matchingItem) {
-    matchingItem.quantity += 1;
+    matchingItem.quantity += quantity;
   } else {
-    cart.push({
-      productId: productId,
-      quantity: 1,
-    });
+    cart.push({ productId, quantity });
   }
+  localStorage.setItem("cart", JSON.stringify(cart));
   updateCartQuantityDOM();
 }

@@ -130,18 +130,18 @@
   color: #fff;
 }
 .nav__desktop__cart i{
-  font-size: 2.5rem;
+  font-size: 3.5rem;
 }
 .nav__desktop__cart-count{
   position: absolute;
-  top: 6px;
-  left: 20px;
-  font-size: 1.6rem;
+  top: 10px;
+  left: 18px;
+  font-size: 1.4rem;
   font-weight: 700;
   color:var(--color-accent-orange);
 }
 .nav__desktop__cart-text{
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 700;
 }
 
