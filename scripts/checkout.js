@@ -1,5 +1,24 @@
-import { cart } from "../data/cart.js";
+import { cart, removeFromCart } from "../data/cart.js";
 import { getProducts } from "../data/api.js";
+
+const deleteCartProducts = () => {
+  const cartOrders = document.querySelector(".js-order-summary");
+  if (cartOrders) {
+    cartOrders.addEventListener("click", (event) => {
+      const deleteLink = event.target.closest(".js-delete-link");
+      if (!deleteLink) return;
+
+      const deliveryCard = deleteLink.closest(".js-delivery-card");
+      if (!deliveryCard) return;
+
+      const productId = Number(deleteLink.dataset.productId);
+
+      removeFromCart(productId);
+      deliveryCard.remove();
+    });
+  }
+};
+deleteCartProducts();
 
 const cartOrderProducts = async () => {
   let cartSummaryHTML = "";
@@ -13,7 +32,8 @@ const cartOrderProducts = async () => {
       (product) => product.id === productId,
     );
 
-    cartSummaryHTML += `<div class="delivery-card">
+    cartSummaryHTML += `                                                
+    <div class="delivery-card js-delivery-card">
         <h3 class="delivery-card__date">
           Delivery date: Friday, April 10
         </h3>
@@ -39,7 +59,7 @@ const cartOrderProducts = async () => {
                 <button class="action-link product-info__button">
                   Update
                 </button>
-                <button class="action-link product-info__button">
+                <button class="action-link product-info__button js-delete-link" data-product-id="${matchingProduct.id}">
                   Delete
                 </button>
               </div>
