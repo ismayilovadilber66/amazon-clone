@@ -1,5 +1,5 @@
 import { getProducts } from "./api.js";
-import { getStarsHTML } from "./amazon.js";
+import { getStarsHTML } from "../scripts/amazon.js";
 
 export async function renderProductsPage() {
   const products = await getProducts();

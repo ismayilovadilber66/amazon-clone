@@ -1,4 +1,4 @@
-import { cart } from "./cart.js";
+import { cart } from "../data/cart.js";
 export function initHeader() {
   const headerContainer = document.querySelector(".js-header");
 

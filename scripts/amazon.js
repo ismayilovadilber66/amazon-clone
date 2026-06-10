@@ -1,7 +1,7 @@
 import { initHeader } from "./header.js";
-import { getProducts } from "./api.js";
-import { cart, updateCartQuantity, addToCart } from "./cart.js";
-import { renderProductsPage } from "./ui.js";
+import { getProducts } from "../data/api.js";
+import { cart, updateCartQuantity, addToCart } from "../data/cart.js";
+import { renderProductsPage } from "../data/ui.js";
 
 async function initApp() {
   initHeader();
@@ -23,7 +23,8 @@ function setupCartListeners() {
       const productCard = addToCartBtn.closest(".js-product-card");
       if (!productCard) return;
 
-      const productId = addToCartBtn.dataset.productId;
+      const productId = Number(addToCartBtn.dataset.productId);
+
       const quantitySelect = productCard.querySelector(".js-quantity-select");
       const selectedQuantity = Number(quantitySelect.value);
 

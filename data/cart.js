@@ -1,4 +1,4 @@
-export let cart = JSON.parse(localStorage.getItem("cart")) || [];
+export const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 export function updateCartQuantity() {
   let totalQuantity = 0;
