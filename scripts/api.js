@@ -1,18 +1,44 @@
+const CATEGORIES = [
+  "mens-shirts",
+  "mens-shoes",
+  "womens-dresses",
+  "womens-shoes",
+  "tops",
+  "watches",
+  "bags",
+  "jewellery",
+  "sunglasses",
+  "home-decoration",
+  "furniture",
+  "kitchen-accessories",
+  "lighting",
+];
+
 export async function getProducts() {
   try {
-    const response = await fetch("https://dummyjson.com/products");
+    const promises = CATEGORIES.map(async (cat) => {
+      const response = await fetch(
+        `https://dummyjson.com/products/category/${cat}`,
+      );
 
-    if (!response.ok) throw new Error("Products not loaded");
+      if (!response.ok) throw new Error(`${cat} category not loaded`);
+      const data = await response.json();
+      return data.products;
+    });
 
-    const data = await response.json();
-    const products = data.products.map((product) => ({
-      ...product,
-      rating: Math.round((1 + Math.random() * 4) * 10) / 10,
-      reviewCount: Math.floor(50 + Math.random() * 950),
-    }));
+    const results = await Promise.all(promises);
+
+    const products = results.flatMap((categoryProducts) =>
+      categoryProducts.map((product) => ({
+        ...product,
+        rating: Math.round((1 + Math.random() * 4) * 10) / 10,
+        reviewCount: Math.floor(50 + Math.random() * 950),
+      })),
+    );
 
     return products;
   } catch (error) {
     console.error("An error occurred.", error);
+    return [];
   }
 }

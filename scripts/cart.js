@@ -1,6 +1,6 @@
 export let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-export function updateCartQuantityDOM() {
+export function updateCartQuantity() {
   let totalQuantity = 0;
   cart.forEach((item) => {
     totalQuantity += item.quantity;
@@ -29,5 +29,5 @@ export function addToCart(productId, quantity) {
     cart.push({ productId, quantity });
   }
   localStorage.setItem("cart", JSON.stringify(cart));
-  updateCartQuantityDOM();
+  updateCartQuantity();
 }

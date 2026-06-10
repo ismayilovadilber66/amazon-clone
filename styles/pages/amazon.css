@@ -89,14 +89,18 @@
 }
 
 .added-message{
-  color:#007600;
-  font-size: 14px;
+  color: var(--color-delivery-green);
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   gap: 5px;
+  margin-bottom: 10px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
+}
+.added-message i{
+  font-size: 1.6rem;
 }
 .added-message--is-visible{
   opacity: 1;

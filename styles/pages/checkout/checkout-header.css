@@ -31,11 +31,11 @@
   font-size: 2.5rem;
   text-decoration: none;
 }
-
-.lock-status__icon{
-  height: 20px;
+.lock-status i{
   color: var(--color-text-light-grey);
+  font-size: 2rem;
 }
+
 @media (max-width: 574px) {
   .logo__img--desktop{
     display: none;
