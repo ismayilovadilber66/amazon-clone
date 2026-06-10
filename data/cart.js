@@ -1,5 +1,8 @@
 export let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+function saveToStorage() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
 export function removeFromCart(productId) {
   const newCart = [];
   cart.forEach((cartItem) => {
@@ -8,7 +11,7 @@ export function removeFromCart(productId) {
     }
   });
   cart = newCart;
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveToStorage();
 }
 
 export function updateCartQuantity() {
@@ -39,6 +42,6 @@ export function addToCart(productId, quantity) {
   } else {
     cart.push({ productId, quantity });
   }
-  localStorage.setItem("cart", JSON.stringify(cart));
+  saveToStorage();
   updateCartQuantity();
 }
