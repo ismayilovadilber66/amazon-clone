@@ -3,6 +3,7 @@ import { getProducts } from "../data/api.js";
 
 const cartOrderProducts = async () => {
   let cartSummaryHTML = "";
+
   const products = await getProducts();
 
   cart.forEach((cartItem) => {
@@ -51,7 +52,7 @@ const cartOrderProducts = async () => {
             </h3>
 
             <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery" checked>
+              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}" checked>
               <div class="delivery-option__content">
                 <span class="delivery-option__date">
                   Friday, April 10
@@ -63,7 +64,7 @@ const cartOrderProducts = async () => {
             </label>
 
             <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery">
+              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}">
               <div class="delivery-option__content">
                 <span class="delivery-option__date">
                   Monday, April 6
@@ -75,7 +76,7 @@ const cartOrderProducts = async () => {
             </label>
 
             <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery">
+              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}">
               <div class="delivery-option__content">
                 <span class="delivery-option__date">
                   Thursday, April 2
