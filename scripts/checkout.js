@@ -3,18 +3,18 @@ import {
   removeFromCart,
   updateCartQuantityDOM,
   updateQuantity,
+  updateDeliveryOption,
 } from "../data/cart.js";
 import { getProducts } from "../data/api.js";
+import { deliveryOptions } from "../data/deliveryOptions.js";
 
 const handleCartActions = () => {
   const cartOrders = document.querySelector(".js-order-summary");
   if (!cartOrders) return;
 
   cartOrders.addEventListener("click", (event) => {
-    // Update klik
-    console.log("click işlədi", event.target);
+    // Update click
     const updateLink = event.target.closest(".js-update-link");
-    console.log("updateLink:", updateLink);
     if (updateLink) {
       const deliveryCard = updateLink.closest(".js-delivery-card");
       const productId = Number(updateLink.dataset.productId);
@@ -35,7 +35,7 @@ const handleCartActions = () => {
       return;
     }
 
-    // Save klik
+    // Save click
     const saveLink = event.target.closest(".js-save-link");
     if (saveLink) {
       const deliveryCard = saveLink.closest(".js-delivery-card");
@@ -55,6 +55,27 @@ const handleCartActions = () => {
 
       inputElement.remove();
       updateCartQuantityDOM();
+      return;
+    }
+    // Radio click
+    const radioBtn = event.target.closest(".js-delivery-option");
+    if (radioBtn) {
+      const deliveryOptionId = radioBtn.dataset.deliveryOptionId;
+      const productId = Number(radioBtn.dataset.productId);
+
+      const option = deliveryOptions.find(
+        (optionItem) => optionItem.id === deliveryOptionId,
+      );
+
+      const today = dayjs();
+      const deliveryDate = today.add(option.days, "days");
+      const dateString = deliveryDate.format("dddd, MMMM D");
+
+      const deliveryCard = radioBtn.closest(".js-delivery-card");
+      const dateElement = deliveryCard.querySelector(".js-delivery-card-date");
+      dateElement.textContent = `Delivery date: ${dateString}`;
+
+      updateDeliveryOption(productId, deliveryOptionId);
     }
   });
 };
@@ -90,10 +111,24 @@ const cartOrderProducts = async () => {
       (product) => product.id === productId,
     );
 
-    cartSummaryHTML += `                                                
+    const deliveryOptionId = cartItem.deliveryOptionId;
+
+    let deliveryOption;
+
+    deliveryOptions.forEach((option) => {
+      if (option.id === deliveryOptionId) {
+        deliveryOption = option;
+      }
+    });
+
+    const today = dayjs();
+    const deliveryDate = today.add(deliveryOption.days, "days");
+    const dateString = deliveryDate.format("dddd, MMMM D");
+
+    cartSummaryHTML += `                                              
     <div class="delivery-card js-delivery-card">
-        <h3 class="delivery-card__date">
-          Delivery date: Friday, April 10
+        <h3 class="delivery-card__date js-delivery-card-date ">
+          Delivery date: ${dateString}
         </h3>
         
         <div class="delivery-card__content">
@@ -128,42 +163,7 @@ const cartOrderProducts = async () => {
             <h3 class="delivery-options__title">
               Choose a delivery option:
             </h3>
-
-            <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}" checked>
-              <div class="delivery-option__content">
-                <span class="delivery-option__date">
-                  Friday, April 10
-                </span>
-                <span class="delivery-option__label">
-                  FREE Shipping
-                </span>
-              </div>
-            </label>
-
-            <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}">
-              <div class="delivery-option__content">
-                <span class="delivery-option__date">
-                  Monday, April 6
-                </span>
-                <span class="delivery-option__label">
-                  $4.99 - Shipping
-                </span>
-              </div>
-            </label>
-
-            <label class="delivery-option">
-              <input type="radio" class="delivery-option__input" name="delivery-${matchingProduct.id}">
-              <div class="delivery-option__content">
-                <span class="delivery-option__date">
-                  Thursday, April 2
-                </span>
-                <span class="delivery-option__label">
-                  $9.99 - Shipping
-                </span>
-              </div>
-            </label>
+            ${deliveryOptionsHTML(matchingProduct, cartItem)}
           </div>
 
         </div>
@@ -177,3 +177,33 @@ const cartOrderProducts = async () => {
   deleteCartProducts();
 };
 cartOrderProducts();
+
+function deliveryOptionsHTML(matchingProduct, cartItem) {
+  let html = "";
+
+  deliveryOptions.forEach((deliveryOption) => {
+    const today = dayjs();
+    const deliveryDate = today.add(deliveryOption.days, "days");
+
+    const dateString = deliveryDate.format("dddd, MMMM D");
+    const priceString =
+      deliveryOption.price === 0 ? "FREE" : `$${deliveryOption.price} -`;
+
+    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
+
+    html += `
+      <label class="delivery-option">
+        <input type="radio" class="delivery-option__input js-delivery-option" data-delivery-option-id="${deliveryOption.id}" data-product-id="${matchingProduct.id}" name="delivery-${matchingProduct.id}" ${isChecked ? "checked" : ""}>
+        <div class="delivery-option__content">
+          <span class="delivery-option__date">
+            ${dateString}
+          </span>
+          <span class="delivery-option__label">
+            ${priceString} Shipping
+          </span>
+        </div>
+      </label>
+    `;
+  });
+  return html;
+}

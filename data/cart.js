@@ -1,4 +1,12 @@
+import { deliveryOptions } from "./deliveryOptions.js";
+
 export let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  const cartItem = cart.find((item) => item.productId === productId);
+  cartItem.deliveryOptionId = deliveryOptionId;
+  saveToStorage();
+}
 
 export function updateQuantity(productId, newQuantity) {
   const cartItem = cart.find((item) => item.productId === productId);
@@ -51,7 +59,7 @@ export function addToCart(productId, quantity) {
   if (matchingItem) {
     matchingItem.quantity += quantity;
   } else {
-    cart.push({ productId, quantity });
+    cart.push({ productId, quantity, deliveryOptionId: deliveryOptions[0].id });
   }
   saveToStorage();
   updateCartQuantityDOM();
