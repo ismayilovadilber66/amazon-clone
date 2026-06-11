@@ -1,13 +1,13 @@
 import { initHeader } from "./header.js";
 import { getProducts } from "../data/api.js";
-import { cart, updateCartQuantity, addToCart } from "../data/cart.js";
+import { cart, updateCartQuantityDOM, addToCart } from "../data/cart.js";
 import { renderProductsPage } from "../data/ui.js";
 
 async function initApp() {
   initHeader();
   await renderProductsPage();
   setupCartListeners();
-  updateCartQuantity();
+  updateCartQuantityDOM();
 }
 
 initApp();

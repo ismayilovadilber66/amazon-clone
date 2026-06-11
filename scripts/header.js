@@ -1,4 +1,5 @@
-import { cart } from "../data/cart.js";
+import { cart, updateCartQuantityDOM } from "../data/cart.js";
+
 export function initHeader() {
   const headerContainer = document.querySelector(".js-header");
 
@@ -6,6 +7,7 @@ export function initHeader() {
     headerContainer.innerHTML = renderHeader();
     handleMenu();
   }
+  updateCartQuantityDOM();
 }
 
 function handleMenu() {

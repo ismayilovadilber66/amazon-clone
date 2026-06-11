@@ -1,5 +1,63 @@
-import { cart, removeFromCart } from "../data/cart.js";
+import {
+  cart,
+  removeFromCart,
+  updateCartQuantityDOM,
+  updateQuantity,
+} from "../data/cart.js";
 import { getProducts } from "../data/api.js";
+
+const handleCartActions = () => {
+  const cartOrders = document.querySelector(".js-order-summary");
+  if (!cartOrders) return;
+
+  cartOrders.addEventListener("click", (event) => {
+    // Update klik
+    console.log("click işlədi", event.target);
+    const updateLink = event.target.closest(".js-update-link");
+    console.log("updateLink:", updateLink);
+    if (updateLink) {
+      const deliveryCard = updateLink.closest(".js-delivery-card");
+      const productId = Number(updateLink.dataset.productId);
+      const quantityValue = deliveryCard.querySelector(".js-quantity-value");
+
+      quantityValue.classList.add("hidden");
+      updateLink.textContent = "Save";
+      updateLink.classList.remove("js-update-link");
+      updateLink.classList.add("js-save-link");
+      updateLink.dataset.productId = productId;
+
+      const inputElement = document.createElement("input");
+      inputElement.type = "number";
+      inputElement.classList.add("js-quantity-input", "quantity-input");
+      const cartItem = cart.find((item) => item.productId === productId);
+      inputElement.value = cartItem.quantity;
+      quantityValue.insertAdjacentElement("afterend", inputElement);
+      return;
+    }
+
+    // Save klik
+    const saveLink = event.target.closest(".js-save-link");
+    if (saveLink) {
+      const deliveryCard = saveLink.closest(".js-delivery-card");
+      const productId = Number(saveLink.dataset.productId);
+      const inputElement = deliveryCard.querySelector(".js-quantity-input");
+      const newQuantity = Number(inputElement.value);
+
+      updateQuantity(productId, newQuantity);
+
+      const quantityValue = deliveryCard.querySelector(".js-quantity-value");
+      quantityValue.textContent = newQuantity;
+      quantityValue.classList.remove("hidden");
+
+      saveLink.textContent = "Update";
+      saveLink.classList.remove("js-save-link");
+      saveLink.classList.add("js-update-link");
+
+      inputElement.remove();
+      updateCartQuantityDOM();
+    }
+  });
+};
 
 const deleteCartProducts = () => {
   const cartOrders = document.querySelector(".js-order-summary");
@@ -15,10 +73,10 @@ const deleteCartProducts = () => {
 
       removeFromCart(productId);
       deliveryCard.remove();
+      updateCartQuantityDOM();
     });
   }
 };
-deleteCartProducts();
 
 const cartOrderProducts = async () => {
   let cartSummaryHTML = "";
@@ -53,10 +111,10 @@ const cartOrderProducts = async () => {
                 $${matchingProduct.price}
               </p>
               <div class="product-info__actions">
-                <span class="product-info__quantity">
-                  Quantity: ${cartItem.quantity}
+                <span class="product-info__quantity js-product-quantity">
+                  Quantity: <span class="js-quantity-value">${cartItem.quantity}</span> 
                 </span>
-                <button class="action-link product-info__button">
+                <button class="action-link product-info__button js-update-link" data-product-id="${matchingProduct.id}">
                   Update
                 </button>
                 <button class="action-link product-info__button js-delete-link" data-product-id="${matchingProduct.id}">
@@ -113,5 +171,9 @@ const cartOrderProducts = async () => {
   });
 
   document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
+
+  updateCartQuantityDOM();
+  handleCartActions();
+  deleteCartProducts();
 };
 cartOrderProducts();

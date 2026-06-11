@@ -83,6 +83,14 @@
 .product-info__quantity{
   font-size: 1.5rem;
 }
+.hidden{
+  display: none;
+}
+.quantity-input{
+  width: 50px;
+  outline: none;
+}
+
 .action-link {
   font-size: 1.5rem;
   background: none;
