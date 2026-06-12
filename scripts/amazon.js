@@ -1,7 +1,7 @@
-import { initHeader } from "./header.js";
+import { initHeader } from "../components/header.js";
 import { getProducts } from "../data/api.js";
 import { cart, updateCartQuantityDOM, addToCart } from "../data/cart.js";
-import { renderProductsPage } from "../data/ui.js";
+import { renderProductsPage } from "../components/productCard.js";
 
 async function initApp() {
   initHeader();
@@ -41,26 +41,4 @@ function setupCartListeners() {
       }, 1000);
     });
   }
-}
-
-export function getStarsHTML(rating) {
-  let starsHTML = "";
-  const floorRating = Math.floor(rating);
-  const hasHalfStar = rating - floorRating >= 0.5;
-
-  for (let i = 1; i <= floorRating; i++) {
-    starsHTML += '<i class="fa-solid fa-star"></i>';
-  }
-
-  if (hasHalfStar) {
-    starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
-  }
-
-  const totalStars = floorRating + (hasHalfStar ? 1 : 0);
-
-  for (let i = totalStars; i < 5; i++) {
-    starsHTML += '<i class="fa-regular fa-star"></i>';
-  }
-
-  return starsHTML;
 }

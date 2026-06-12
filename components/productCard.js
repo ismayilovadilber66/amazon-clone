@@ -1,5 +1,4 @@
-import { getProducts } from "./api.js";
-import { getStarsHTML } from "../scripts/amazon.js";
+import { getProducts } from "../data/api.js";
 
 export async function renderProductsPage() {
   const products = await getProducts();
@@ -67,4 +66,26 @@ export async function renderProductsPage() {
   });
   const productsGrid = document.querySelector(".js-products-grid");
   if (productsGrid) productsGrid.innerHTML = productsHTML;
+}
+
+function getStarsHTML(rating) {
+  let starsHTML = "";
+  const floorRating = Math.floor(rating);
+  const hasHalfStar = rating - floorRating >= 0.5;
+
+  for (let i = 1; i <= floorRating; i++) {
+    starsHTML += '<i class="fa-solid fa-star"></i>';
+  }
+
+  if (hasHalfStar) {
+    starsHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
+  }
+
+  const totalStars = floorRating + (hasHalfStar ? 1 : 0);
+
+  for (let i = totalStars; i < 5; i++) {
+    starsHTML += '<i class="fa-regular fa-star"></i>';
+  }
+
+  return starsHTML;
 }
