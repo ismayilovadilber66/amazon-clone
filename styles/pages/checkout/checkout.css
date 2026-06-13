@@ -180,7 +180,7 @@
   transition: background-color 0.2s;
 }
 .order-summary__btn:hover{
-  background-color: #f1c40f;
+  background-color:#f1c40f;;
 }
 
 /* RESPONSIVE */
