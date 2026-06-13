@@ -74,6 +74,16 @@ const handleCartActions = () => {
       deliveryCard.remove();
       updateCartQuantityDOM();
       renderPaymentSummary();
+
+      if (cart.length === 0) {
+        document
+          .querySelector(".checkout-card__left")
+          .classList.add("checkout-card__left--empty");
+        document.querySelector(".js-order-summary").innerHTML = `
+          <p class="empty-cart__text">Your cart is empty.</p>
+          <a href="amazon.html" class="empty-cart__btn">View products</a>
+        `;
+      }
     }
     // Radio click
     const radioBtn = event.target.closest(".js-delivery-option");

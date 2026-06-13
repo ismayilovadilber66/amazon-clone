@@ -6,6 +6,8 @@ export function renderPaymentSummaryHTML({
   tax,
   total,
 }) {
+  const isEmpty = totalQuantity === 0;
+
   const paymentSummaryHTML = `
     <div class="order-summary">
       <h3 class="order-summary__title">
@@ -53,9 +55,16 @@ export function renderPaymentSummaryHTML({
           $${total}
         </span>
       </div>
-      <a href="orders.html" class="order-summary__place-order-btn">
-        Place your order
-      </a>
+      
+      ${
+        isEmpty
+          ? `<span class="order-summary__place-order-btn order-summary__place-order-btn--disabled">
+            Place your order
+          </span>`
+          : `<a href="orders.html" class="order-summary__place-order-btn">
+            Place your order
+          </a>`
+      }
     </div>
   `;
   return paymentSummaryHTML;

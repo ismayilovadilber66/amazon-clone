@@ -185,7 +185,37 @@
   background-color:var(--color-bg-yellow-hover);
 }
 
-/* RESPONSIVE */
+.order-summary__place-order-btn--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.empty-cart__text {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+.checkout-card__left--empty {
+  border: none;
+}
+
+.empty-cart__btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--color-amazon-yellow);
+  color: var(--color-text-main);
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.empty-cart__btn:hover {
+  background-color: var(--color-bg-yellow-hover);
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 1000px) {
   .checkout-main__container {
