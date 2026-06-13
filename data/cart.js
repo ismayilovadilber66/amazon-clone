@@ -40,6 +40,7 @@ export function updateCartQuantityDOM() {
   const mobileCartQuantity = document.querySelector(".mobile-menu__count");
 
   const checkoutQuantity = document.querySelector(".js-checkout-quantity");
+  const orderSummaryItems = document.querySelector(".js-order-summary-items");
 
   if (desktopCartQuantity) {
     desktopCartQuantity.textContent = totalQuantity;
@@ -50,6 +51,10 @@ export function updateCartQuantityDOM() {
   }
   if (checkoutQuantity) {
     checkoutQuantity.textContent = `${totalQuantity} items`;
+  }
+
+  if (orderSummaryItems) {
+    orderSummaryItems.textContent = `Item(${totalQuantity}):`;
   }
 }
 

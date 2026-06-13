@@ -1,5 +1,14 @@
 import { initHeader } from "../components/header.js";
-import { cartOrderProducts } from "./checkout/orderSummary.js";
+import { renderOrderSummary } from "./checkout/orderSummary.js";
+import { renderPaymentSummary } from "./checkout/paymentSummary.js";
+import { getProducts } from "../data/api.js";
 
 initHeader();
-cartOrderProducts();
+
+const init = async () => {
+  await getProducts();
+  renderOrderSummary();
+  renderPaymentSummary();
+};
+
+init();

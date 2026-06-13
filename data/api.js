@@ -1,3 +1,11 @@
+let products = [];
+
+export function getProduct(productId) {
+  const matchingProduct = products.find((product) => product.id === productId);
+
+  return matchingProduct;
+}
+
 const CATEGORIES = [
   "mens-shirts",
   "mens-shoes",
@@ -28,7 +36,7 @@ export async function getProducts() {
 
     const results = await Promise.all(promises);
 
-    const products = results.flatMap((categoryProducts) =>
+    products = results.flatMap((categoryProducts) =>
       categoryProducts.map((product) => ({
         ...product,
         rating: Math.round((1 + Math.random() * 4) * 10) / 10,

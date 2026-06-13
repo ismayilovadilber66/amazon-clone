@@ -5,9 +5,13 @@ import {
   updateQuantity,
   updateDeliveryOption,
 } from "../../data/cart.js";
-import { getProducts } from "../../data/api.js";
-import { deliveryOptions } from "../../data/deliveryOptions.js";
+import { getProducts, getProduct } from "../../data/api.js";
+import {
+  deliveryOptions,
+  getDeliveryOption,
+} from "../../data/deliveryOptions.js";
 import { renderOrderSummaryHTML } from "./orderSummaryUI.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 const handleCartActions = () => {
   const cartOrders = document.querySelector(".js-order-summary");
@@ -56,7 +60,20 @@ const handleCartActions = () => {
 
       inputElement.remove();
       updateCartQuantityDOM();
+      renderPaymentSummary();
       return;
+    }
+    // Delete click
+    const deleteLink = event.target.closest(".js-delete-link");
+    if (deleteLink) {
+      const deliveryCard = deleteLink.closest(".js-delivery-card");
+      if (!deliveryCard) return;
+
+      const productId = Number(deleteLink.dataset.productId);
+      removeFromCart(productId);
+      deliveryCard.remove();
+      updateCartQuantityDOM();
+      renderPaymentSummary();
     }
     // Radio click
     const radioBtn = event.target.closest(".js-delivery-option");
@@ -77,49 +94,22 @@ const handleCartActions = () => {
       dateElement.textContent = `Delivery date: ${dateString}`;
 
       updateDeliveryOption(productId, deliveryOptionId);
+      renderPaymentSummary();
     }
   });
 };
 
-const deleteCartProducts = () => {
-  const cartOrders = document.querySelector(".js-order-summary");
-  if (cartOrders) {
-    cartOrders.addEventListener("click", (event) => {
-      const deleteLink = event.target.closest(".js-delete-link");
-      if (!deleteLink) return;
-
-      const deliveryCard = deleteLink.closest(".js-delivery-card");
-      if (!deliveryCard) return;
-
-      const productId = Number(deleteLink.dataset.productId);
-
-      removeFromCart(productId);
-      deliveryCard.remove();
-      updateCartQuantityDOM();
-    });
-  }
-};
-
-export const cartOrderProducts = async () => {
+export const renderOrderSummary = () => {
   let cartSummaryHTML = "";
-  const products = await getProducts();
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    const matchingProduct = products.find(
-      (product) => product.id === productId,
-    );
+    const matchingProduct = getProduct(productId);
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId) {
-        deliveryOption = option;
-      }
-    });
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
     const deliveryDate = today.add(deliveryOption.days, "days");
@@ -136,5 +126,4 @@ export const cartOrderProducts = async () => {
 
   updateCartQuantityDOM();
   handleCartActions();
-  deleteCartProducts();
 };
