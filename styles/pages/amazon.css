@@ -118,11 +118,11 @@
   box-shadow: 0 2px 5px rgba(213,217,217,0.5);
   transition: all 0.2s;
 }
-.product-card__add-btn:hover{
+.product-card__add-button:hover{
   background-color: var(--color-amazon-yellow-dark);
   border: 1px solid var(--color-amazon-orange-dark);
 }
-.product-card__add-btn:active{
+.product-card__add-button:active{
   background: var(--color-amazon-yellow);
   border-color: var(--color-amazon-orange);
   box-shadow: none;

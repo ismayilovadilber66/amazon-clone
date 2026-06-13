@@ -167,22 +167,25 @@
   font-size: 1.8rem; 
 }
 
-.order-summary__button {
-  width: 100%;
+.order-summary__place-order-btn {
+  text-decoration: none;
+  font-size: 1.4rem;
+  display: block;
+  text-align: center;
   padding: 12px;
   color: var(--color-text-main);
   margin-top: 15px;
   background-color: var(--color-amazon-yellow);
-  border: 1px solid var(--color-amazon-orange);
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
   transition: background-color 0.2s;
 }
-.order-summary__btn:hover{
-  background-color:#f1c40f;;
+.order-summary__place-order-btn:hover{
+  background-color:var(--color-bg-yellow-hover);
 }
 
+/* RESPONSIVE */
 /* RESPONSIVE */
 @media (max-width: 1000px) {
   .checkout-main__container {
@@ -190,23 +193,76 @@
     flex-direction: column;
     align-items: center; 
   }
-   .checkout__title {
+  .checkout__title {
     width: 100%; 
     text-align: center;
   }
   .checkout-card {
     flex-direction: column;
     align-items: center;
-    width:100%;
+    width: 100%;
   }
-  .product-delivery-wrapper {
-    flex-direction: column;
-    gap: 20px;
-  }  
+  .checkout-card__left,
+  .checkout-card__right {
+    width: 100%;
+  }
   .checkout-card__right {
     order: -1;
   }
-  
+  .delivery-card__content {
+    flex-direction: column;
+  }
+  .delivery-card {
+    margin-bottom: 20px;
+  }
+  .product-info__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .product-info__quantity {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 410px) {
+  .product-info__actions {
+    flex-wrap: wrap;
+  }
+  .action-link.js-delete-link {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 356px) {
+  .product-info__quantity {
+    flex-basis: 100%;
+  }
+  .action-link.js-update-link,
+  .action-link.js-delete-link {
+    flex-basis: auto;
+    flex-grow: 0;
+  }
+  .action-link.js-delete-link {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 329px) {
+  .product-info__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .product-info__quantity {
+    flex-basis: auto;
+  }
+  .action-link.js-update-link,
+  .action-link.js-delete-link {
+    flex-basis: auto;
+  }
 }
 
 

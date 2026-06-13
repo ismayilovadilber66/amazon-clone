@@ -4,6 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   background-color: var(--color-header-bg);
   color: var(--color-header-text);
   padding: 0 20px;
@@ -51,6 +52,7 @@
   flex:1;
   max-width: 850px;
   height: 40px;
+  margin: 0 16px;
   
 }
 .search-bar__input{  
@@ -95,6 +97,9 @@
   filter: brightness(0);
 }
 /* --- Desktop Nav --- */
+.header__nav{
+  flex-shrink: 0;
+}
 
 .nav__desktop__list{
   display: flex;
@@ -131,14 +136,18 @@
 }
 .nav__desktop__cart i{
   font-size: 3.5rem;
+  position: relative;
 }
 .nav__desktop__cart-count{
   position: absolute;
   top: 10px;
-  left: 18px;
+  left: 30%;
+  transform: translateX(-35%);
   font-size: 1.4rem;
   font-weight: 700;
   color:var(--color-accent-orange);
+  min-width: 20px;
+  text-align: center;
 }
 .nav__desktop__cart-text{
   font-size: 1.6rem;

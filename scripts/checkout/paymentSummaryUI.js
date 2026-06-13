@@ -53,9 +53,9 @@ export function renderPaymentSummaryHTML({
           $${total}
         </span>
       </div>
-      <button class="order-summary__button">
+      <a href="orders.html" class="order-summary__place-order-btn">
         Place your order
-      </button>
+      </a>
     </div>
   `;
   return paymentSummaryHTML;
