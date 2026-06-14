@@ -168,16 +168,15 @@
 }
 
 .order-summary__place-order-btn {
-  text-decoration: none;
   font-size: 1.4rem;
-  display: block;
-  text-align: center;
+  width: 100%;
   padding: 12px;
   color: var(--color-text-main);
   margin-top: 15px;
   background-color: var(--color-amazon-yellow);
   border-radius: 8px;
   cursor: pointer;
+  border: 1px solid var(--color-amazon-yellow);
   box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
   transition: background-color 0.2s;
 }
@@ -186,6 +185,9 @@
 }
 
 .order-summary__place-order-btn--disabled {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;

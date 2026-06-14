@@ -59,11 +59,11 @@ export function renderPaymentSummaryHTML({
       ${
         isEmpty
           ? `<span class="order-summary__place-order-btn order-summary__place-order-btn--disabled">
-            Place your order
-          </span>`
-          : `<a href="orders.html" class="order-summary__place-order-btn">
-            Place your order
-          </a>`
+              Place your order
+            </span>`
+          : `<button class="js-place-order-btn order-summary__place-order-btn">
+              Place your order
+            </button>`
       }
     </div>
   `;

@@ -132,6 +132,17 @@ export const renderOrderSummary = () => {
     );
   });
 
+  if (cart.length === 0) {
+    document
+      .querySelector(".checkout-card__left")
+      .classList.add("checkout-card__left--empty");
+
+    cartSummaryHTML = `
+      <p class="empty-cart__text">Your cart is empty.</p>
+      <a href="amazon.html" class="empty-cart__btn">View products</a>
+    `;
+  }
+
   document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
 
   updateCartQuantityDOM();

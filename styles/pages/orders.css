@@ -147,7 +147,7 @@
   transition: background-color 0.3s ease;
 }
 
-.order-item__track-link{
+.order-item__track-link:hover{
   background-color: var(--color-bg-button-hover);
 }
 

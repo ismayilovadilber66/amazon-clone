@@ -69,3 +69,9 @@ export function addToCart(productId, quantity) {
   saveToStorage();
   updateCartQuantityDOM();
 }
+
+export function clearCart() {
+  cart.length = 0;
+  saveToStorage();
+  updateCartQuantityDOM();
+}
