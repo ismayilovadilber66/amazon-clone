@@ -118,7 +118,8 @@
 .nav__desktop__text-1{
   flex-shrink: 0;
   font-size: 1.2rem;
-  color:#ccc;
+  font-weight: 700;
+  color:#fff;
 }
 .nav__desktop__text-2{
   font-size: 1.5rem;
