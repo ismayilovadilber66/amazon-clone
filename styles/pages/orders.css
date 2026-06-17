@@ -151,6 +151,25 @@
   background-color: var(--color-bg-button-hover);
 }
 
+.orders__empty-text{
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+.orders__empty-link{
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--color-amazon-yellow);
+  color: var(--color-text-main);
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+.orders__empty-link:hover{
+  background-color: var(--color-bg-yellow-hover);
+}
+
 /* --- Responsive design --- */
 
 @media (max-width:800px){

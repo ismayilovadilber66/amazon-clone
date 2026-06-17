@@ -25,7 +25,8 @@ function setupPlaceOrderButton(total) {
         return {
           productId: carItem.productId,
           quantity: carItem.quantity,
-          arriving: Date.now() + deliveryOption.days * 24 * 60 * 1000,
+          estimatedDeliveryTimeMs:
+            Date.now() + deliveryOption.days * 24 * 60 * 60 * 1000,
         };
       }),
     };
