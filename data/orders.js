@@ -12,3 +12,7 @@ export function addOrder(order) {
 export function getOrders() {
   return orders;
 }
+
+export function getOrder(orderId) {
+  return orders.find((order) => order.id === orderId);
+}

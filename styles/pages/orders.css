@@ -162,11 +162,10 @@
   display: inline-block;
   padding: 10px 20px;
   background-color: var(--color-amazon-yellow);
-  color: var(--color-text-main);
+  color: #000;
   text-decoration: none;
   border-radius: 20px;
   font-size: 1.4rem;
-  font-weight: 700;
   transition: background-color 0.2s;
 }
 .orders__empty-link:hover{

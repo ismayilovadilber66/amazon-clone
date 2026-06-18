@@ -57,12 +57,17 @@
   margin-top: 15px;
   border: 1px solid var(--color-border-progress);
   border-radius: 20px;
+  overflow: hidden;
 }
 .tracking__bar-fill{
-  width: 65px;
+  width: max(var(--progress, 0%), 10px);
   border-radius: 32.5px;
-  height: 25px;
+  height: 100%;
   background-color: var(--color-delivery-green);
+}
+.tracking__not-found{
+  font-size: 1.6rem;
+  font-weight: 500;
 }
 @media (max-width:450px){
   .tracking__steps{

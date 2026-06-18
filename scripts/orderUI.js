@@ -14,7 +14,7 @@ function renderOrderHTML(order) {
 
   let itemsHTML = "";
   order.products.forEach((orderProduct) => {
-    itemsHTML += renderOrderItemHTML(orderProduct);
+    itemsHTML += renderOrderItemHTML(order, orderProduct);
   });
 
   return `
@@ -62,10 +62,10 @@ function renderOrderHTML(order) {
 `;
 }
 
-function renderOrderItemHTML(orderProduct) {
+function renderOrderItemHTML(order, orderProduct) {
   const product = getProduct(orderProduct.productId);
 
-  if (!product) return;
+  if (!product) return "";
 
   const arrivalDate = dayjs(orderProduct.estimatedDeliveryTimeMs).format(
     "MMMM D",
@@ -105,7 +105,7 @@ function renderOrderItemHTML(orderProduct) {
       </div>
 
       <div class="order-item__right">
-        <a href="tracking.html" class="order-item__track-link">
+        <a href="tracking.html?orderId=${order.id}&productId=${orderProduct.productId}" class="order-item__track-link">
           Track package
         </a>
       </div>
