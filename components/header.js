@@ -34,6 +34,10 @@ function renderHeader() {
     (acc, current) => acc + current.quantity,
     0,
   );
+
+  const params = new URLSearchParams(window.location.search);
+  const currentSearch = (params.get("search") || "").replace(/"/g, "&quot;");
+
   const html = `
    <div class="logo header__logo">
 
@@ -46,12 +50,14 @@ function renderHeader() {
       </a>
     </div>
 
-    <div class="search-bar header__search">
-      <input type="text" placeholder="Search" class="search-bar__input">
+    <form class="search-bar header__search" action="amazon.html" method="GET">
+    
+      <input type="text" name="search" placeholder="Search" class="search-bar__input" value="${currentSearch}" autocomplete="off">
+
       <button type="submit" class="search-bar__button">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
-    </div>
+    </form>
 
   
     <nav class="header__nav nav__desktop">

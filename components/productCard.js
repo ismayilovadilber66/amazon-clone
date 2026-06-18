@@ -5,10 +5,26 @@ export async function renderProductsPage() {
 
   if (!products) return;
 
+  const params = new URLSearchParams(window.location.search);
+  const searchTerm = (params.get("search") || "").trim().toLowerCase();
+
+  const filteredProducts = searchTerm
+    ? products.filter((product) =>
+        product.title.toLowerCase().includes(searchTerm),
+      )
+    : products;
+
   let productsHTML = "";
 
-  products.forEach((product) => {
-    productsHTML += `
+  if (filteredProducts.length === 0) {
+    productsHTML = `
+      <p class="products-grid__not-found">
+        No products found for "${searchTerm}".
+      </p>
+    `;
+  } else {
+    filteredProducts.forEach((product) => {
+      productsHTML += `
       <article class="product-card js-product-card">
         <div class="product-card__image-container">
           <img class="product-card__image" 
@@ -63,7 +79,9 @@ export async function renderProductsPage() {
       </article>
       
   `;
-  });
+    });
+  }
+
   const productsGrid = document.querySelector(".js-products-grid");
   if (productsGrid) productsGrid.innerHTML = productsHTML;
 }
