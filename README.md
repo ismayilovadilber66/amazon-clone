@@ -26,6 +26,7 @@ Browser localStorage for data persistence — no backend or database required
 
 ## Project Structure
 
+```
 amazon-clone-project/
 ├── amazon.html # Home page (product grid)
 ├── checkout.html # Cart & checkout page
@@ -40,6 +41,7 @@ amazon-clone-project/
 │ ├── shared/ # Global styles & header styles
 │ └── pages/ # Page-specific styles
 └── images/ # Logos and assets
+```
 
 ## Getting Started
 
